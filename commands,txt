@@ -1,0 +1,124 @@
+okey now i want to build a complete ecommerce website using mern stack
+i want it to be structured properly with both frontend and backend
+it should have product management, category, cart, and basic user system
+keep it realistic like an actual ecommerce app but still understandable
+we can use express, mongodb, mongoose for backend and react with vite for frontend
+
+now create the project folder called ecommerce-mern-project
+inside that make two main folders backend and client
+backend will have node express code, client will have react frontend
+
+start with backend setup first
+initialize npm inside backend folder
+install express, mongoose, cors, dotenv, bcrypt, jsonwebtoken, morgan, and nodemon
+create server.js and make express app
+add middlewares cors, express.json(), morgan('dev')
+connect to mongodb using mongoose.connect()
+for now use mongodb atlas connection string from environment file
+add .env file with MONGO_URL and PORT=510
+
+once backend connected, print "MongoDB connected successfully" and "Server running on port 510"
+add folder structure inside backend:
+controllers, models, routes, helpers, config, and middlewares
+
+inside config create db.js file for mongoose connection
+export the connection function and call it from server.js
+
+okey now inside models folder create the following:
+
+userModel.js for user schema with name, email, password, role, address
+
+productModel.js for product schema with name, description, price, quantity, category, photo, slug
+
+categoryModel.js for category schema with name and slug
+
+orderModel.js for order details
+
+use mongoose for defining schemas and export them properly
+
+now inside controllers folder create authController.js, categoryController.js, productController.js
+auth controller should handle register, login, and test routes
+category controller should have createCategory, updateCategory, getAllCategory, deleteCategory
+product controller should handle createProduct, getProducts, getSingleProduct, deleteProduct
+
+also create helpers folder and add authHelper.js with JWT token generation and password hashing using bcrypt
+
+then inside routes create routes files:
+authRoute.js, categoryRoutes.js, productRoutes.js
+import express and define routes with controllers
+use router.get, router.post, router.put, router.delete depending on endpoints
+
+connect all routes in server.js
+app.use("/api/v1/auth", authRoutes)
+app.use("/api/v1/category", categoryRoutes)
+app.use("/api/v1/product", productRoutes)
+
+now create middleware folder and inside it add authMiddleware.js
+this should have JWT verification and user role check logic
+export requireSignIn and isAdmin middlewares
+
+backend part mostly done
+now test api endpoints using postman to check if they return proper responses
+
+okey now move to frontend setup
+go to main folder and create client app using vite
+command: npm create vite@latest client -- --template react
+then cd client and npm install
+
+install react-router-dom, axios, react-icons, and sass for styling
+create src structure:
+components, pages, context, hooks, and assets
+
+inside components create Layout folder with Header, Footer, and Navbar
+Header should contain site logo and navigation links
+Footer should have simple copyright text "Developed by Adarsh Vinayak Bhat"
+create components for Spinner, CategoryForm, and SearchInput later
+
+inside pages folder create Home, Products, Categories, Cart, Login, Register, and Dashboard pages
+Home should fetch product list from backend using axios.get("http://localhost:510/api/v1/product/get-product
+")
+map through the data and show cards with product image, name, price, and add to cart button
+
+for Cart page, store selected products in context or localstorage
+when user clicks Add to Cart from Home, it should appear in cart page
+for now keep cart simple — no quantity change or checkout logic, just list of added items
+
+in Login and Register pages, use axios to connect with backend auth routes
+show basic forms for email, password, etc.
+use state to handle inputs and submit through axios.post
+
+create context folder with auth.jsx and cart.jsx for managing state globally
+use useContext and create custom providers for authentication and cart
+
+create route protection using PrivateRoute and AdminRoute components inside Routes folder
+check JWT token from localStorage for validation
+
+for styling, create scss files for each component and import them into App.jsx
+keep clean design with white background and minimal colors
+use grid or flexbox for product layout, simple hover effects for buttons
+
+in index.html change title to "Adarsh Store"
+also add favicon and small logo from assets folder
+
+test frontend by running npm run dev
+it should open localhost:5173 showing product list
+check if add to cart works and navigation routes are working properly
+
+now verify backend and frontend integration
+make sure CORS enabled and endpoints match
+test login and registration routes if they return correct responses
+check console for any axios errors and fix them
+
+after everything works fine, create commands.txt file to list all the prompts i gave to ai
+that will show how i built it step by step using ai assistance
+
+also create README.md
+include short introduction about project, tech stack used, folder structure, and steps to run project
+mention that it was created using React.js, Node.js, Express, MongoDB, and AI assistance
+add note that this project is inspired by a full ecommerce site but made simpler for demonstration
+
+finally, run git init
+add all files, commit with message “Initial commit - 30min MERN ecommerce project by Adarsh”
+add remote origin to my GitHub repo https://github.com/adarsh-bhat30/30min
+
+then push with git push -u origin main
